@@ -8,7 +8,8 @@ arch=()
 swift build -c release $arch
 app=LoopPointer.app
 rm -rf "$app"
-mkdir -p "$app/Contents/MacOS"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+cp Resources/AppIcon.icns "$app/Contents/Resources/"
 cp "$(swift build -c release $arch --show-bin-path)/LoopPointer" "$app/Contents/MacOS/"
 # 빌드한 사람의 폴더 경로가 든 디버그 정보를 지운다.
 strip -S -x "$app/Contents/MacOS/LoopPointer"
@@ -19,9 +20,10 @@ cat > "$app/Contents/Info.plist" <<'P'
 <key>CFBundleIdentifier</key><string>local.looppointer</string>
 <key>CFBundleName</key><string>LoopPointer</string>
 <key>CFBundleExecutable</key><string>LoopPointer</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.1.0</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.1.1</string>
+<key>CFBundleVersion</key><string>2</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
 </dict></plist>

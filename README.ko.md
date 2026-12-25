@@ -1,3 +1,5 @@
+<img src="Resources/icon.png" width="128" alt="LoopPointer icon: a snake about to bite its own tail">
+
 # LoopPointer: 맥 듀얼 모니터 마우스 커서 루프 앱
 
 [English](README.md) · **한국어**

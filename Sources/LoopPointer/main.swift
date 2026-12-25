@@ -20,6 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         defaults.register(defaults: ["enabled": true, "drag": false])
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        statusItem.button?.image = Logo.menuBarImage()
         let menu = NSMenu()
         menu.delegate = self
         menu.addItem(statusLine)
@@ -100,8 +101,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         enabledItem.state = enabled ? .on : .off
         dragItem.state = defaults.bool(forKey: "drag") ? .on : .off
         loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
-        statusItem.button?.image = NSImage(
-            systemSymbolName: "arrow.left.arrow.right.circle", accessibilityDescription: "LoopPointer")
         statusItem.button?.appearsDisabled = !active
     }
 }

@@ -1,3 +1,5 @@
+<img src="Resources/icon.png" width="128" alt="LoopPointer icon: a snake about to bite its own tail">
+
 # LoopPointer: wrap your mouse cursor around screen edges on macOS
 
 **English** · [한국어](README.ko.md)
