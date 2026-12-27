@@ -4,6 +4,10 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · **Español**
 
+<img src="Resources/demo.gif" width="720" alt="Primer plano del puntero: sale por el borde derecho del monitor 2, entra por el borde izquierdo del monitor 1 y luego vuelve en sentido contrario">
+
+<sub>Animación ilustrativa. El borde iluminado es el lado que normalmente está bloqueado; la app no añade efectos visuales.</sub>
+
 ¿Usas un MacBook con un monitor externo? macOS solo deja pasar el ratón por el lado donde se tocan las dos pantallas. Si vas hacia el otro lado, el cursor se queda parado en el borde.
 
 **LoopPointer es una pequeña app gratuita para Mac que abre también el otro lado.** Vayas a la izquierda o a la derecha, siempre llegas al otro monitor.

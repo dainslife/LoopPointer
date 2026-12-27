@@ -4,6 +4,10 @@
 
 **English** · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md)
 
+<img src="Resources/demo.gif" width="720" alt="Close-up of a mouse pointer leaving the right edge of monitor 2 and coming back in from the left edge of monitor 1, then going back the other way">
+
+<sub>Animated illustration. The glowing edge marks the side that is normally blocked; the app itself adds no visual effects.</sub>
+
 Using a MacBook with an external monitor? macOS only lets the mouse cross on the side where the two screens touch. Go the other way and the pointer just stops at the edge.
 
 **LoopPointer is a small, free Mac app that opens the other side too.** Go left or go right, and you always reach the other monitor. It wraps the mouse cursor around the outer screen edges of a dual monitor setup.

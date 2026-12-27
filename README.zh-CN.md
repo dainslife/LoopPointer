@@ -4,6 +4,10 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · **简体中文** · [Español](README.es.md)
 
+<img src="Resources/demo.gif" width="720" alt="鼠标指针从 2 号显示器右边缘出去、从 1 号显示器左边缘进来，再反向返回的特写">
+
+<sub>示意动画。发光的边缘是原本过不去的一侧，应用本身没有任何视觉特效。</sub>
+
 你的 MacBook 外接了显示器吗？在 macOS 中，鼠标只能从两块屏幕相接的一侧穿过。往另一边移动，指针就会停在屏幕边缘。
 
 **LoopPointer 是一款小巧的免费 Mac 应用，把另一边也打通。** 无论往左还是往右，鼠标都能到达另一台显示器。
