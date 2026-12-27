@@ -1,10 +1,12 @@
 <img src="Resources/icon.png" width="128" alt="LoopPointer icon: a snake about to bite its own tail">
 
-# LoopPointer: haz que el cursor del ratón dé la vuelta entre dos monitores en Mac
+# LoopPointer: pasa el ratón al otro monitor por cualquiera de los dos lados en Mac
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · **Español**
 
-Una pequeña app gratuita y de código abierto para la barra de menús que **conecta los dos extremos de tus monitores en Mac**. Si el cursor sale por el borde derecho de la pantalla derecha, vuelve a aparecer por el borde izquierdo de la pantalla izquierda, y al revés.
+¿Usas un MacBook con un monitor externo? macOS solo deja pasar el ratón por el lado donde se tocan las dos pantallas. Si vas hacia el otro lado, el cursor se queda parado en el borde.
+
+**LoopPointer es una pequeña app gratuita para Mac que abre también el otro lado.** Vayas a la izquierda o a la derecha, siempre llegas al otro monitor.
 
 ```
    ┌──────────────────┐┌────────────┐
@@ -13,7 +15,15 @@ Una pequeña app gratuita y de código abierto para la barra de menús que **con
 └──────────────────────────────────────┘
 ```
 
-macOS solo deja pasar el cursor por donde se tocan las dos pantallas. LoopPointer conecta también los bordes exteriores.
+## ¿Te suena?
+
+- «El ratón solo pasa al segundo monitor por un lado».
+- «Tengo que arrastrar el ratón por las dos pantallas para volver».
+- «El cursor se queda en el borde y no pasa al otro monitor».
+- «El ratón se atasca en la esquina entre el MacBook y el monitor externo».
+- «Quiero que el ratón salga por el lado opuesto de la pantalla».
+
+Si es así, esta app es para ti.
 
 ## Funciones
 
@@ -21,6 +31,8 @@ macOS solo deja pasar el cursor por donde se tocan las dos pantallas. LoopPointe
 - **Sin pausa después del salto.** macOS ignora el ratón durante unos 0,25 s cuando una app mueve el cursor. LoopPointer elimina esa pausa y conserva el impulso del movimiento.
 - **Sin zonas muertas entre monitores de distinta altura.** El cursor pasa a la altura más cercana.
 - **Respeta las esquinas activas** que hayas asignado en Ajustes del Sistema.
+- **Mantén pulsada ⌥ Opción para detenerte en el borde**, por ejemplo, para agarrar una barra de desplazamiento.
+- **Descansa al desconectar el monitor.** Con una sola pantalla, deja de vigilar el ratón.
 - **No necesita permiso de Accesibilidad.** Solo observa el movimiento del ratón y mueve el cursor.
 - Opciones para dar la vuelta al arrastrar ventanas y archivos, y para abrirse al iniciar sesión.
 - Escrita en Swift. Ocupa menos de 1 MB, no se conecta a la red y no recopila datos de uso.
@@ -52,6 +64,14 @@ Funciona en cuanto la abres. Haz clic en su icono de la barra de menús para ver
 - Para eliminar la pausa usa una función antigua y obsoleta de macOS. Si Apple la retira, el bucle seguirá funcionando, pero volverá la breve pausa.
 
 ## Preguntas frecuentes
+
+### ¿Por qué el ratón solo pasa al segundo monitor por un lado en Mac?
+
+macOS sigue la disposición de Ajustes del Sistema → Pantallas → Disposición. Si el monitor externo está a la izquierda del MacBook, el cursor solo puede pasar por el borde que comparten. Los bordes exteriores no llevan a ninguna parte. LoopPointer los conecta.
+
+### ¿Puedo llegar al otro monitor yendo tanto a la izquierda como a la derecha?
+
+Sí, eso es justo lo que hace LoopPointer. Si sales por el borde derecho de la pantalla derecha, entras por el borde izquierdo de la pantalla izquierda, y al revés.
 
 ### ¿Puede macOS pasar el cursor de un borde al otro sin una app?
 

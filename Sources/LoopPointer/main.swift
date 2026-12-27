@@ -48,7 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func displaysChanged() {
         looper.refreshDisplays()
-        updateUI()
+        apply()
     }
 
     @objc private func toggleEnabled() { toggle("enabled") }
@@ -59,6 +59,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         do {
             if service.status == .enabled {
                 try service.unregister()
+            } else if service.status == .requiresApproval {
+                SMAppService.openSystemSettingsLoginItems()
             } else {
                 try service.register()
                 if service.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
@@ -92,8 +94,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         enabledItem.title = !enabled ? "You're not looping"
             : active ? "You're looping now" : "You'll loop with two side-by-side displays"
         enabledItem.state = enabled ? .on : .off
+        enabledItem.toolTip = "Hold ⌥ to stop at the edge for a moment"
         dragItem.state = defaults.bool(forKey: "drag") ? .on : .off
-        loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
+        let login = SMAppService.mainApp.status
+        loginItem.title = login == .requiresApproval ? "Launch at Login (needs approval)" : "Launch at Login"
+        loginItem.state = login == .enabled ? .on : login == .requiresApproval ? .mixed : .off
         statusItem.button?.appearsDisabled = !active
     }
 }

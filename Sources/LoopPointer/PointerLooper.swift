@@ -18,8 +18,11 @@ final class PointerLooper {
         ring = HorizontalRing(displays: ids.prefix(Int(count)).map(CGDisplayBounds))
     }
 
+    /// 이어 줄 화면이 없으면 감시하지 않는다. 비용은 대부분 macOS가 이벤트를 전달하는 데서 나오기 때문이다.
+    /// 화면 구성이 바뀌면 다시 부른다. 그때 이전 좌표도 함께 지워진다.
     func start(includingDrags: Bool) {
         stop()
+        guard ring != nil else { return }
         var mask: NSEvent.EventTypeMask = [.mouseMoved]
         if includingDrags { mask.insert(.leftMouseDragged) }
         monitor = NSEvent.addGlobalMonitorForEvents(matching: mask) { [weak self] event in
@@ -36,10 +39,11 @@ final class PointerLooper {
     private func handle(_ event: NSEvent) {
         let lastX = previousX
         previousX = event.cgEvent?.location.x
+        // ⌥를 누르고 있으면 끝에서 멈춘다. 드래그 중의 ⌥는 파일 복사 같은 다른 뜻이라 무시한다.
+        if event.type == .mouseMoved, event.modifierFlags.contains(.option) { return }
         // 이벤트에 적힌 위치는 이미 옮기기 전의 것일 수 있어 현재 위치를 다시 읽는다.
         guard let ring,
               let location = CGEvent(source: nil)?.location,
-              ring.destination(from: location, deltaX: event.deltaX) != nil,
               let target = ring.destination(
                   from: location, deltaX: event.deltaX, previousX: lastX, hotCorners: HotCorners.active)
         else { return }

@@ -1,10 +1,12 @@
 <img src="Resources/icon.png" width="128" alt="LoopPointer icon: a snake about to bite its own tail">
 
-# LoopPointer: wrap your mouse cursor around screen edges on macOS
+# LoopPointer: move the mouse between two monitors from either side on Mac
 
 **English** · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md)
 
-A tiny, free, open-source menu bar app that lets the **mouse cursor wrap around dual monitors on a Mac**. Push the pointer off the right edge of your right screen and it comes back on the left edge of your left screen, and the other way round. Two displays become one continuous loop.
+Using a MacBook with an external monitor? macOS only lets the mouse cross on the side where the two screens touch. Go the other way and the pointer just stops at the edge.
+
+**LoopPointer is a small, free Mac app that opens the other side too.** Go left or go right, and you always reach the other monitor. It wraps the mouse cursor around the outer screen edges of a dual monitor setup.
 
 ```
    ┌──────────────────┐┌────────────┐
@@ -13,7 +15,15 @@ A tiny, free, open-source menu bar app that lets the **mouse cursor wrap around 
 └──────────────────────────────────────┘
 ```
 
-macOS only lets the cursor cross where two displays touch. LoopPointer connects the two outer edges as well.
+## Sound familiar?
+
+- "My mouse only goes to the second monitor from one side."
+- "I have to drag the mouse all the way back across two screens."
+- "The cursor is stuck at the edge of the screen and won't move to my other monitor."
+- "The mouse gets stuck in the corner between my MacBook and my external monitor."
+- "I want the mouse to come out on the opposite side of the screen."
+
+If so, this app is for you.
 
 ## Features
 
@@ -21,6 +31,8 @@ macOS only lets the cursor cross where two displays touch. LoopPointer connects 
 - **No pause after wrapping.** macOS normally ignores the mouse for about 0.25 s after an app moves the pointer. LoopPointer removes that pause and carries your flick through to the other side.
 - **No dead zones between monitors of different heights.** If your displays don't line up, part of the shared edge is a wall. LoopPointer lets the cursor through at the nearest height.
 - **Hot corner friendly.** Corners you assigned in System Settings are left alone.
+- **Hold ⌥ Option to stop at the edge**, for example to grab a scroll bar.
+- **Rests when you unplug.** With only one display connected, it stops watching the mouse.
 - **No Accessibility permission needed.** It only watches mouse movement and moves the pointer.
 - **Optional looping while you drag** windows and files, and launch at login.
 - Written in Swift. The app is well under 1 MB, with no network access and no analytics.
@@ -52,6 +64,14 @@ LoopPointer starts working as soon as it opens. Click its menu bar icon for opti
 - The pause removal relies on an old, deprecated macOS function. If Apple removes it, wrapping still works but the short pause returns.
 
 ## FAQ
+
+### Why does my mouse only move to the second monitor from one side?
+
+macOS follows the layout in System Settings → Displays → Arrange. If the external monitor sits to the left of the MacBook, the pointer can only cross through that shared edge. The outer edges are dead ends. LoopPointer joins them.
+
+### Can I reach the other monitor by going either left or right?
+
+Yes, that is exactly what LoopPointer does. Leave through the right edge of the right screen and you arrive at the left edge of the left screen, and the reverse.
 
 ### Can macOS wrap the cursor around screen edges without an app?
 

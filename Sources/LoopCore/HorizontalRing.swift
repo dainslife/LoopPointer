@@ -26,12 +26,13 @@ public struct HorizontalRing: Equatable {
     }
 
     /// 화면 끝에서 더 바깥으로 미는 중이면 옮겨 갈 위치를, 아니면 nil을 돌려준다.
+    /// `hotCorners`는 실제로 넘어갈 상황일 때만 읽는다.
     /// `previousX`는 직전 이벤트의 위치로, 끝에 막혀 잘려 나간 이동량을 건너편에 이어 주는 데 쓴다.
     public func destination(
-        from point: CGPoint, deltaX: CGFloat, previousX: CGFloat? = nil, hotCorners: Set<ScreenCorner> = []
+        from point: CGPoint, deltaX: CGFloat, previousX: CGFloat? = nil, hotCorners: @autoclosure () -> Set<ScreenCorner> = []
     ) -> CGPoint? {
         guard deltaX != 0, let (source, target) = crossing(at: point, rightward: deltaX > 0),
-              !Self.isGuarded(point.y, of: source, rightward: deltaX > 0, hotCorners: hotCorners)
+              !Self.isGuarded(point.y, of: source, rightward: deltaX > 0, hotCorners: hotCorners())
         else { return nil }
 
         // 끝까지 남아 있던 거리를 쓰고도 남은 이동량.
