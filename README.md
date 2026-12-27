@@ -2,7 +2,7 @@
 
 # LoopPointer: wrap your mouse cursor around screen edges on macOS
 
-**English** · [한국어](README.ko.md)
+**English** · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md)
 
 A tiny, free, open-source menu bar app that lets the **mouse cursor wrap around dual monitors on a Mac**. Push the pointer off the right edge of your right screen and it comes back on the left edge of your left screen, and the other way round. Two displays become one continuous loop.
 
@@ -22,7 +22,7 @@ macOS only lets the cursor cross where two displays touch. LoopPointer connects 
 - **No dead zones between monitors of different heights.** If your displays don't line up, part of the shared edge is a wall. LoopPointer lets the cursor through at the nearest height.
 - **Hot corner friendly.** Corners you assigned in System Settings are left alone.
 - **No Accessibility permission needed.** It only watches mouse movement and moves the pointer.
-- **Optional window dragging across the loop**, and launch at login.
+- **Optional looping while you drag** windows and files, and launch at login.
 - Written in Swift. The app is well under 1 MB, with no network access and no analytics.
 
 ## Install
@@ -75,4 +75,4 @@ If LoopPointer doesn't fit your setup, look at [Infinity Monitor](https://apps.a
 
 ## License
 
-[MIT](LICENSE)
+[AGPL-3.0](LICENSE). You are free to use, change and share LoopPointer, but if you distribute a modified version, you must release its source under the same license. Versions 0.1.0 and 0.1.1 were released under MIT.

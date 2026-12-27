@@ -1,20 +1,14 @@
 import AppKit
 import ServiceManagement
 
-/// 시스템 언어가 한국어면 한국어, 아니면 영어.
-private func localized(_ korean: String, _ english: String) -> String {
-    Locale.preferredLanguages.first?.hasPrefix("ko") == true ? korean : english
-}
-
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let looper = PointerLooper()
     private let defaults = UserDefaults.standard
     private var statusItem: NSStatusItem!
 
-    private let statusLine = NSMenuItem(title: "", action: nil, keyEquivalent: "")
-    private let enabledItem = NSMenuItem(title: localized("환형 이동 켜기", "Wrap Around Edges"), action: #selector(toggleEnabled), keyEquivalent: "")
-    private let dragItem = NSMenuItem(title: localized("드래그 중에도 이동", "Wrap While Dragging"), action: #selector(toggleDrag), keyEquivalent: "")
-    private let loginItem = NSMenuItem(title: localized("맥 시작 시 자동 실행", "Launch at Login"), action: #selector(toggleLogin), keyEquivalent: "")
+    private let enabledItem = NSMenuItem(title: "", action: #selector(toggleEnabled), keyEquivalent: "")
+    private let dragItem = NSMenuItem(title: "Loop While Dragging", action: #selector(toggleDrag), keyEquivalent: "")
+    private let loginItem = NSMenuItem(title: "Launch at Login", action: #selector(toggleLogin), keyEquivalent: "")
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         defaults.register(defaults: ["enabled": true, "drag": false])
@@ -23,14 +17,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusItem.button?.image = Logo.menuBarImage()
         let menu = NSMenu()
         menu.delegate = self
-        menu.addItem(statusLine)
-        menu.addItem(.separator())
         for item in [enabledItem, dragItem, loginItem] {
             item.target = self
             menu.addItem(item)
         }
         menu.addItem(.separator())
-        menu.addItem(withTitle: localized("종료", "Quit LoopPointer"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit LoopPointer", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu
 
         NotificationCenter.default.addObserver(
@@ -96,8 +88,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func updateUI() {
         let enabled = defaults.bool(forKey: "enabled")
         let active = enabled && looper.ring != nil
-        statusLine.title = !enabled ? localized("꺼짐", "Off")
-            : active ? localized("작동 중", "Active") : localized("대기 중: 좌우로 놓인 모니터 2대가 필요합니다", "Waiting: needs two displays side by side")
+        // 켜고 끄는 체크박스가 지금 상태도 함께 말해 준다.
+        enabledItem.title = !enabled ? "You're not looping"
+            : active ? "You're looping now" : "You'll loop with two side-by-side displays"
         enabledItem.state = enabled ? .on : .off
         dragItem.state = defaults.bool(forKey: "drag") ? .on : .off
         loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
